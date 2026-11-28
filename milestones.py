@@ -1,4 +1,6 @@
 from datetime import timedelta
+
+
 def generate_milestone_dates(today, deadline_date, count):
     """Return `count` due dates, evenly spaced from today to the deadline."""
     days_left = (deadline_date - today).days
