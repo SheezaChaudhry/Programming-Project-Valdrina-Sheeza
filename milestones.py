@@ -114,3 +114,18 @@ def deadline_sort_key(deadline):
 def sort_deadlines(deadlines):
     """Return the deadlines sorted by due date, then by id."""
     return sorted(deadlines, key=deadline_sort_key)
+
+
+def format_date(date_text):
+    """Turn '2026-12-06' into '06.12.2026'."""
+    return date.fromisoformat(date_text).strftime("%d.%m.%Y")
+
+
+def show_deadline_list(deadlines):
+    """Print the deadlines as a numbered list, starting at 1."""
+    for number in range(1, len(deadlines) + 1):
+        deadline = deadlines[number - 1]
+        subject = deadline["subject"]
+        title = deadline["title"]
+        due_date = format_date(deadline["due_date"])
+        print(f"{number}. {subject} | {title} | {due_date}")
