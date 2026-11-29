@@ -21,3 +21,11 @@ def parse_milestone_count(text):
     if count < 1:
         return None
     return count
+
+
+def check_milestone_count(today, deadline_date, count):
+    """Return an error message if there are too many milestones, else None."""
+    days_left = (deadline_date - today).days
+    if count > days_left:
+        return f"Too many milestones. This deadline allows at most {days_left}."
+    return None
