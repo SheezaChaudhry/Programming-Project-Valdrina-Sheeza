@@ -1,4 +1,5 @@
-from datetime import data, timedelta
+import csv
+from datetime import date, timedelta
 
 
 def generate_milestone_dates(today, deadline_date, count):
@@ -57,3 +58,14 @@ def create_milestones(today, deadline, count):
         }
         milestones.append(milestone)
     return milestones
+
+
+FIELDNAMES = ["deadline_id", "step", "due_date", "status"]
+
+
+def save_milestones(filename, milestones):
+    """Write all milestones to the file, including the header line."""
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(milestones)
