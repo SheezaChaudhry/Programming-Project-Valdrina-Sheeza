@@ -104,4 +104,13 @@ def load_milestones(filename):
     except FileNotFoundError:
         return []
     return milestones
-    
+
+
+def deadline_sort_key(deadline):
+    """Return a (due_date, id) pair, so deadlines sort by date, then id."""
+    return (deadline["due_date"], int(deadline["id"]))
+
+
+def sort_deadlines(deadlines):
+    """Return the deadlines sorted by due date, then by id."""
+    return sorted(deadlines, key=deadline_sort_key)
