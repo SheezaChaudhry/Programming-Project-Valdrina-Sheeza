@@ -29,3 +29,14 @@ def check_milestone_count(today, deadline_date, count):
     if count > days_left:
         return f"Too many milestones. This deadline allows at most {days_left}."
     return None
+
+
+def check_deadline_for_split(today, deadline, milestones):
+    """Return an error message if the deadline cannot be split, else None."""
+    due_date = date.fromisoformat(deadline["due_date"])
+    if due_date <= today:
+        return "The deadline must be in the future."
+    for milestone in milestones:
+        if milestone["deadline_id"] == deadline["id"]:
+            return "This deadline already has milestones."
+    return None
