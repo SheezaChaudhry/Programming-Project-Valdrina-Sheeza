@@ -152,3 +152,38 @@ def ask_for_deadline(deadlines):
         if number is not None:
             return sorted_deadlines[number - 1]
         print("Invalid number, please try again.")
+
+
+def ask_for_milestone_count():
+    """Ask for the number of milestones until it is a whole number > 0."""
+    while True:
+        text = input("Number of milestones: ")
+        count = parse_milestone_count(text)
+        if count is not None:
+            return count
+        print("Please enter a whole number greater than zero.")
+
+
+def split_into_milestones(today, deadlines, milestones, filename):
+    """Let the student split a deadline into milestones.
+
+    Return the list of all milestones, including the new ones.
+    """
+    deadline = ask_for_deadline(deadlines)
+    if deadline is None:
+        return milestones
+    error = check_deadline_for_split(today, deadline, milestones)
+    if error is not None:
+        print(error)
+        return milestones
+    count = ask_for_milestone_count()
+    deadline_date = date.fromisoformat(deadline["due_date"])
+    error = check_milestone_count(today, deadline_date, count)
+    if error is not None:
+        print(error)
+        return milestones
+    new_milestones = create_milestones(today, deadline, count)
+    all_milestones = milestones + new_milestones
+    save_milestones(filename, all_milestones)
+    print("Milestones created.")
+    return all_milestones
