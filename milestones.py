@@ -40,3 +40,20 @@ def check_deadline_for_split(today, deadline, milestones):
         if milestone["deadline_id"] == deadline["id"]:
             return "This deadline already has milestones."
     return None
+
+
+def create_milestones(today, deadline, count):
+    """Return a list of milestone dicts for the deadline."""
+    deadline_date = date.fromisoformat(deadline["due_date"])
+    due_dates = generate_milestone_dates(today, deadline_date, count)
+    milestones = []
+    for step in range(1, count + 1):
+        due_date = due_dates[step - 1]
+        milestone = {
+            "deadline_id": deadline["id"],
+            "step": str(step),
+            "due_date": due_date.isoformat(),
+            "status": "open",
+        }
+        milestones.append(milestone)
+    return milestones
