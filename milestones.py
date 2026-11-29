@@ -1,4 +1,7 @@
-from datetime import timedelta
+import csv
+from datetime import date, timedelta
+
+
 def generate_milestone_dates(today, deadline_date, count):
     """Return `count` due dates, evenly spaced from today to the deadline."""
     days_left = (deadline_date - today).days
@@ -8,3 +11,96 @@ def generate_milestone_dates(today, deadline_date, count):
         due_date = today + timedelta(days=offset)
         due_dates.append(due_date)
     return due_dates
+
+
+def parse_milestone_count(text):
+    """Return the number as int, or None if it is not a whole number > 0."""
+    text = text.strip()
+    if not text.isdecimal():
+        return None
+    count = int(text)
+    if count < 1:
+        return None
+    return count
+
+
+def check_milestone_count(today, deadline_date, count):
+    """Return an error message if there are too many milestones, else None."""
+    days_left = (deadline_date - today).days
+    if count > days_left:
+        return f"Too many milestones. This deadline allows at most {days_left}."
+    return None
+
+
+def check_deadline_for_split(today, deadline, milestones):
+    """Return an error message if the deadline cannot be split, else None."""
+    due_date = date.fromisoformat(deadline["due_date"])
+    if due_date <= today:
+        return "The deadline must be in the future."
+    for milestone in milestones:
+        if milestone["deadline_id"] == deadline["id"]:
+            return "This deadline already has milestones."
+    return None
+
+
+def create_milestones(today, deadline, count):
+    """Return a list of milestone dicts for the deadline."""
+    deadline_date = date.fromisoformat(deadline["due_date"])
+    due_dates = generate_milestone_dates(today, deadline_date, count)
+    milestones = []
+    for step in range(1, count + 1):
+        due_date = due_dates[step - 1]
+        milestone = {
+            "deadline_id": deadline["id"],
+            "step": str(step),
+            "due_date": due_date.isoformat(),
+            "status": "open",
+        }
+        milestones.append(milestone)
+    return milestones
+
+
+FIELDNAMES = ["deadline_id", "step", "due_date", "status"]
+
+
+def save_milestones(filename, milestones):
+    """Write all milestones to the file, including the header line."""
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(milestones)
+
+
+def is_valid_milestone(row):
+    """Return True if the row has valid values in all four fields."""
+    if set(row) != set(FIELDNAMES):
+        return False
+    if None in row.values():
+        return False
+    if not row["deadline_id"].isdecimal():
+        return False
+    if not row["step"].isdecimal():
+        return False
+    if row["status"] not in ("open", "completed"):
+        return False
+    try:
+        date.fromisoformat(row["due_date"])
+    except ValueError:
+        return False
+    return True
+
+
+def load_milestones(filename):
+    """Return all milestones from the file as a list of dicts."""
+    milestones = []
+    try:
+        with open(filename, newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                if is_valid_milestone(row):
+                    milestones.append(row)
+                else:
+                    print(f"Warning: skipped an invalid line in {filename}.")
+    except FileNotFoundError:
+        return []
+    return milestones
