@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import data, timedelta
 
 
 def generate_milestone_dates(today, deadline_date, count):
