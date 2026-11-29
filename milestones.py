@@ -129,3 +129,26 @@ def show_deadline_list(deadlines):
         title = deadline["title"]
         due_date = format_date(deadline["due_date"])
         print(f"{number}. {subject} | {title} | {due_date}")
+
+
+def parse_number_in_list(text, length):
+    """Return the number as int if it is between 1 and length, else None."""
+    number = parse_milestone_count(text)
+    if number is None or number > length:
+        return None
+    return number
+
+
+def ask_for_deadline(deadlines):
+    """Show the sorted deadlines and ask for a number until it is valid."""
+    if len(deadlines) == 0:
+        print("No deadlines yet.")
+        return None
+    sorted_deadlines = sort_deadlines(deadlines)
+    show_deadline_list(sorted_deadlines)
+    while True:
+        text = input("Number of the deadline: ")
+        number = parse_number_in_list(text, len(sorted_deadlines))
+        if number is not None:
+            return sorted_deadlines[number - 1]
+        print("Invalid number, please try again.")
