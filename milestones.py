@@ -69,3 +69,16 @@ def save_milestones(filename, milestones):
         writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
         writer.writeheader()
         writer.writerows(milestones)
+
+
+def load_milestones(filename):
+    """Return all milestones from the file as a list of dicts."""
+    milestones = []
+    try:
+        with open(filename, newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                milestones.append(row)
+    except FileNotFoundError:
+        return []
+    return milestones
