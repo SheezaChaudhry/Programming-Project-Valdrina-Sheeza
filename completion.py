@@ -1,3 +1,6 @@
+from milestones import parse_number_in_list
+
+
 def mark_as_completed(item):
     """Set the item to completed and return the message to show."""
     if item["status"] == "completed":
@@ -22,3 +25,13 @@ def progress_line(milestones, deadline_id):
     """Return the progress line, e.g. '2 of 5 milestones completed'."""
     done, total = count_progress(milestones, deadline_id)
     return f"{done} of {total} milestones completed"
+
+
+def ask_for_row(rows):
+    """Ask for a row number until it is valid. Return that row."""
+    while True:
+        text = input("Number of the item: ")
+        number = parse_number_in_list(text, len(rows))
+        if number is not None:
+            return rows[number - 1]
+        print("Invalid number, please try again.")
