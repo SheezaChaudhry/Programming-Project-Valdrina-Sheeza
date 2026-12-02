@@ -16,3 +16,9 @@ def count_progress(milestones, deadline_id):
             if milestone["status"] == "completed":
                 done = done + 1
     return (done, total)
+
+
+def progress_line(milestones, deadline_id):
+    """Return the progress line, e.g. '2 of 5 milestones completed'."""
+    done, total = count_progress(milestones, deadline_id)
+    return f"{done} of {total} milestones completed"
