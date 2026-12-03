@@ -22,4 +22,16 @@ def upcoming_sort_key(entry):
         return (item["due_date"], 0, int(item["id"]), 0)
     return (item["due_date"], 1, int(item["deadline_id"]),
             int(item["step"]))
+
+
+def collect_upcoming(today, deadlines, milestones):
+    """Return the open items due in the next 7 days as (kind, item) pairs."""
+    entries = []
+    for deadline in deadlines:
+        if is_upcoming(today, deadline):
+            entries.append(("deadline", deadline))
+    for milestone in milestones:
+        if is_upcoming(today, milestone):
+            entries.append(("milestone", milestone))
+    return sorted(entries, key=upcoming_sort_key)
     
