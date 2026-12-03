@@ -1,5 +1,7 @@
 from datetime import date
 
+from milestones import format_date
+
 
 def is_in_next_7_days(today, due_date):
     """Return True if due_date is today or one of the next 6 days."""
@@ -42,3 +44,12 @@ def find_deadline(deadlines, deadline_id):
         if deadline["id"] == deadline_id:
             return deadline
     return None
+
+
+def format_upcoming_row(kind, item, deadline):
+    """Return one overview row as text."""
+    text = (f"{format_date(item['due_date'])} | {kind.capitalize()} "
+            f"| {deadline['subject']} | {deadline['title']}")
+    if kind == "milestone":
+        text = text + f" | Step {item['step']}"
+    return text
