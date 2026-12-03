@@ -34,4 +34,11 @@ def collect_upcoming(today, deadlines, milestones):
         if is_upcoming(today, milestone):
             entries.append(("milestone", milestone))
     return sorted(entries, key=upcoming_sort_key)
-    
+
+
+def find_deadline(deadlines, deadline_id):
+    """Return the deadline with this id, or None if there is none."""
+    for deadline in deadlines:
+        if deadline["id"] == deadline_id:
+            return deadline
+    return None
