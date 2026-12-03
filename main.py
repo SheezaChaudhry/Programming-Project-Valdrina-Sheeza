@@ -1,6 +1,7 @@
 from datetime import date
 
 from milestones import load_milestones, split_into_milestones
+from overview import show_upcoming
 
 MILESTONES_FILE = "milestones.txt"
 
@@ -28,7 +29,7 @@ def main():
         elif choice == "4":
             print("Mark as completed - coming soon")
         elif choice == "5":
-            print("Show the next 7 days - coming soon")
+            show_upcoming(date.today(), deadlines, milestones)
         elif choice == "0":
             print("Goodbye.")
             break
