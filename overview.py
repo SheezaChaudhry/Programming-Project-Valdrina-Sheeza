@@ -13,3 +13,13 @@ def is_upcoming(today, item):
         return False
     due_date = date.fromisoformat(item["due_date"])
     return is_in_next_7_days(today, due_date)
+
+
+def upcoming_sort_key(entry):
+    """Sort key: date first, then deadlines before milestones, id, step."""
+    kind, item = entry
+    if kind == "deadline":
+        return (item["due_date"], 0, int(item["id"]), 0)
+    return (item["due_date"], 1, int(item["deadline_id"]),
+            int(item["step"]))
+    
