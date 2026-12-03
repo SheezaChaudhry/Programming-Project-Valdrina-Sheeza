@@ -53,3 +53,18 @@ def format_upcoming_row(kind, item, deadline):
     if kind == "milestone":
         text = text + f" | Step {item['step']}"
     return text
+
+
+def show_upcoming(today, deadlines, milestones):
+    """Print the overview of everything due in the next 7 days."""
+    entries = collect_upcoming(today, deadlines, milestones)
+    if len(entries) == 0:
+        print("No upcoming deadlines in the next 7 days")
+        return
+    for kind, item in entries:
+        if kind == "deadline":
+            deadline = item
+        else:
+            deadline = find_deadline(deadlines, item["deadline_id"])
+        if deadline is not None:
+            print(format_upcoming_row(kind, item, deadline))
