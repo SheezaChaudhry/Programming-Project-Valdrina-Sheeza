@@ -188,3 +188,26 @@ def split_into_milestones(today, deadlines, milestones, filename):
     save_milestones(filename, all_milestones)
     print("Milestones created.")
     return all_milestones
+
+
+def milestone_step(milestone):
+    """Return the step of a milestone as a number, for sorting."""
+    return int(milestone["step"])
+
+
+def build_rows(deadlines, milestones):
+    """Return all rows in display order as (kind, item) pairs.
+
+    Every deadline is followed by its own milestones in step order.
+    """
+    rows = []
+    for deadline in sort_deadlines(deadlines):
+        rows.append(("deadline", deadline))
+        own_milestones = []
+        for milestone in milestones:
+            if milestone["deadline_id"] == deadline["id"]:
+                own_milestones.append(milestone)
+        for milestone in sorted(own_milestones, key=milestone_step):
+            rows.append(("milestone", milestone))
+    return rows
+    
