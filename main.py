@@ -1,15 +1,16 @@
 from datetime import date
 
 from milestones import load_milestones, split_into_milestones
+from overview import show_upcoming
 
 MILESTONES_FILE = "milestones.txt"
 
 
 def main():
     """Show the main menu of the study planner."""
-    # Later: show the 7-day overview (US-06) here, before the menu.
     deadlines = []  # Later: load the deadlines here (US-03)
     milestones = load_milestones(MILESTONES_FILE)
+    show_upcoming(date.today(), deadlines, milestones)
     while True:
         print("1. Add a deadline")
         print("2. View all deadlines")
@@ -28,7 +29,7 @@ def main():
         elif choice == "4":
             print("Mark as completed - coming soon")
         elif choice == "5":
-            print("Show the next 7 days - coming soon")
+            show_upcoming(date.today(), deadlines, milestones)
         elif choice == "0":
             print("Goodbye.")
             break
