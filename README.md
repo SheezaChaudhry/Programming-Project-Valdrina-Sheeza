@@ -326,6 +326,10 @@ These libraries are part of the Python standard library, so no external installa
 | Valdrina Ramadani Rahimi | Main menu, add a deadline (US-01), view deadlines sorted by date (US-02), save and load deadlines (US-03) |
 | Sheeza Chaudhry | Split a project into milestones (US-04), mark a deadline or milestone as completed (US-05), overview of the next 7 days (US-06), shared function `build_rows`, tests for US-04 to US-06 |
 
+## 🤖 Use of AI Tools
+
+Sheeza Chaudhry and Valdrina Ramadani Rahimi used Claude (Anthropic) as a tutor. Claude explained Python concepts, created practice exercises with gaps and hints, helped to find and fix errors and explained Git and GitHub steps.
+
 ## 🤝 Contributing
 
 - Use this repository as a starting point by importing it into your own GitHub account.  
