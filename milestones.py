@@ -28,7 +28,8 @@ def check_milestone_count(today, deadline_date, count):
     """Return an error message if there are too many milestones, else None."""
     days_left = (deadline_date - today).days
     if count > days_left:
-        return f"Too many milestones. This deadline allows at most {days_left}."
+        return ("Too many milestones. "
+                f"This deadline allows at most {days_left}.")
     return None
 
 
@@ -104,3 +105,86 @@ def load_milestones(filename):
     except FileNotFoundError:
         return []
     return milestones
+
+
+def deadline_sort_key(deadline):
+    """Return a (due_date, id) pair, so deadlines sort by date, then id."""
+    return (deadline["due_date"], int(deadline["id"]))
+
+
+def sort_deadlines(deadlines):
+    """Return the deadlines sorted by due date, then by id."""
+    return sorted(deadlines, key=deadline_sort_key)
+
+
+def format_date(date_text):
+    """Turn '2026-12-06' into '06.12.2026'."""
+    return date.fromisoformat(date_text).strftime("%d.%m.%Y")
+
+
+def show_deadline_list(deadlines):
+    """Print the deadlines as a numbered list, starting at 1."""
+    for number in range(1, len(deadlines) + 1):
+        deadline = deadlines[number - 1]
+        subject = deadline["subject"]
+        title = deadline["title"]
+        due_date = format_date(deadline["due_date"])
+        print(f"{number}. {subject} | {title} | {due_date}")
+
+
+def parse_number_in_list(text, length):
+    """Return the number as int if it is between 1 and length, else None."""
+    number = parse_milestone_count(text)
+    if number is None or number > length:
+        return None
+    return number
+
+
+def ask_for_deadline(deadlines):
+    """Show the sorted deadlines and ask for a number until it is valid."""
+    if len(deadlines) == 0:
+        print("No deadlines yet.")
+        return None
+    sorted_deadlines = sort_deadlines(deadlines)
+    show_deadline_list(sorted_deadlines)
+    while True:
+        text = input("Number of the deadline: ")
+        number = parse_number_in_list(text, len(sorted_deadlines))
+        if number is not None:
+            return sorted_deadlines[number - 1]
+        print("Invalid number, please try again.")
+
+
+def ask_for_milestone_count():
+    """Ask for the number of milestones until it is a whole number > 0."""
+    while True:
+        text = input("Number of milestones: ")
+        count = parse_milestone_count(text)
+        if count is not None:
+            return count
+        print("Please enter a whole number greater than zero.")
+
+
+def split_into_milestones(today, deadlines, milestones, filename):
+    """Let the student split a deadline into milestones.
+
+    Return the list of all milestones, including the new ones.
+    """
+    deadline = ask_for_deadline(deadlines)
+    if deadline is None:
+        return milestones
+    error = check_deadline_for_split(today, deadline, milestones)
+    if error is not None:
+        print(error)
+        return milestones
+    count = ask_for_milestone_count()
+    deadline_date = date.fromisoformat(deadline["due_date"])
+    error = check_milestone_count(today, deadline_date, count)
+    if error is not None:
+        print(error)
+        return milestones
+    new_milestones = create_milestones(today, deadline, count)
+    all_milestones = milestones + new_milestones
+    save_milestones(filename, all_milestones)
+    print("Milestones created.")
+    return all_milestones
