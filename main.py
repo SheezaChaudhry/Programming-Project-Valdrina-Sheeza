@@ -1,14 +1,16 @@
 from datetime import date
 
-from milestones import load_milestones, split_into_milestones
+from milestones import build_rows, load_milestones, split_into_milestones
 from overview import show_upcoming
+from deadlines import add_deadline, load_deadlines, show_rows
 
 MILESTONES_FILE = "milestones.txt"
+DEADLINES_FILE = "deadlines.txt"
 
 
 def main():
     """Show the main menu of the study planner."""
-    deadlines = []  # Later: load the deadlines here (US-03)
+    deadlines = load_deadlines(DEADLINES_FILE)
     milestones = load_milestones(MILESTONES_FILE)
     show_upcoming(date.today(), deadlines, milestones)
     while True:
@@ -20,9 +22,9 @@ def main():
         print("0. Quit")
         choice = input("Choose an option: ")
         if choice == "1":
-            print("Add a deadline - coming soon")
+            add_deadline(deadlines, DEADLINES_FILE)
         elif choice == "2":
-            print("View all deadlines - coming soon")
+            show_rows(build_rows(deadlines, milestones), date.today())
         elif choice == "3":
             milestones = split_into_milestones(
                 date.today(), deadlines, milestones, MILESTONES_FILE)
@@ -39,3 +41,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
