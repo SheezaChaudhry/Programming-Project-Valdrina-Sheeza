@@ -48,7 +48,8 @@ def main():
             milestones = split_into_milestones(
                 date.today(), deadlines, milestones, MILESTONES_FILE)
         elif choice == "4":
-            print("Mark as completed - coming soon")
+            complete_item(date.today(), deadlines, milestones,
+                          DEADLINES_FILE, MILESTONES_FILE)
         elif choice == "5":
             show_upcoming(date.today(), deadlines, milestones)
         elif choice == "0":
