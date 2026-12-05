@@ -1,6 +1,9 @@
 import csv
 from datetime import date, datetime
 
+from completion import progress_line
+from milestones import format_date
+
 
 FIELDNAMES = ["id", "subject", "title", "due_date", "status"]
 
@@ -103,3 +106,64 @@ def add_deadline(deadlines, filename):
      deadlines.append(deadline)
      save_deadlines(filename, deadlines)
      print("Deadline added.")
+
+
+def days_left_text(due_date, today):
+    """Return OVERDUE, Due today, 1 day left or n days left."""
+    days_left = (due_date - today).days
+    if days_left < 0:
+         return "OVERDUE"
+    if days_left == 0:
+         return "Due today"
+    if days_left == 1:
+         return "1 day left"
+    return f"{days_left} days left"
+
+
+def format_deadline_row(number, deadline, today):
+    """Return one numbered deadline row as text."""
+    start = (f"{number}. {deadline['subject']} | {deadline['title']} | "
+            f"{format_date(deadline['due_date'])}")
+    if deadline["status"] == "completed":
+        return f"{start} | Completed"
+    due_date = date.fromisoformat(deadline["due_date"])
+    return f"{start} | {days_left_text(due_date, today)} | Open"
+
+
+def format_milestone_row(number, milestone):
+    """Return one numbered, indented milestone row as text."""
+    if milestone["status"] == "completed":
+        status = "Completed"
+    else:
+        status = "Open"
+    return (f"{number}.    Step {milestone['step']} | "
+            f"{format_date(milestone['due_date'])} | {status}")
+
+
+def rows_to_lines(rows, today):
+    """Return the text lines for all rows, with progress lines."""
+    milestones = []
+    for kind, item in rows:
+         if kind == "milestone":
+              milestones.append(item)
+    lines = []
+    for index, (kind, item) in enumerate(rows):
+         number = index + 1
+         if kind == "deadline":
+              lines.append(format_deadline_row(number, item, today))
+         else:
+              lines.append(format_milestone_row(number, item))
+              at_end = index + 1 == len(rows)
+              if at_end or rows[index + 1][0] == "deadline":
+                   deadline_id = item["deadline_id"]
+                   lines.append("      " + progress_line(milestones, deadline_id))
+    return lines
+
+
+def show_rows(rows, today):
+    """Print all deadlines and milestones, or a message if there are none."""
+    if len(rows) == 0:
+         print("No deadlines yet.")
+         return
+    for line in rows_to_lines(rows, today):
+         print(line)
