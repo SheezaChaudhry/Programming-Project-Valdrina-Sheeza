@@ -1,8 +1,8 @@
 import os
 from datetime import date
 
-from deadlines import(days_left_text, format_deadline_row, load_deadlines,
-                      next_id, parse_due_date, rows_to_lines, save_deadlines)
+from deadlines import (days_left_text, format_deadline_row, load_deadlines,
+                       next_id, parse_due_date, rows_to_lines, save_deadlines)
 from milestones import build_rows
 
 TEST_FILE = "test_deadlines.txt"
@@ -67,8 +67,8 @@ def test_rows_to_lines():
     milestones = [
         {"deadline_id": "1", "step": "1", "due_date": "2026-12-01",
          "status": "completed"},
-         {"deadline_id": "1", "step": "2", "due_date": "2026-12-06",
-          "status": "open"},
+        {"deadline_id": "1", "step": "2", "due_date": "2026-12-06",
+         "status": "open"},
     ]
     rows = build_rows(deadlines, milestones)
     lines = rows_to_lines(rows, date(2026, 11, 27))
