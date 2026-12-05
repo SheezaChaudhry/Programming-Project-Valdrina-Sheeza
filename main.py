@@ -1,11 +1,30 @@
 from datetime import date
 
-from milestones import build_rows, load_milestones, split_into_milestones
+from completion import ask_for_row, mark_as_completed, progress_line
+from milestones import (build_rows, load_milestones, save_milestones,
+                        split_into_milestones)
 from overview import show_upcoming
-from deadlines import add_deadline, load_deadlines, show_rows
+from deadlines import add_deadline, load_deadlines, save_deadlines, show_rows
 
 MILESTONES_FILE = "milestones.txt"
 DEADLINES_FILE = "deadlines.txt"
+
+
+def complete_item(today, deadlines, milestones, deadlines_file,
+                  milestones_file):
+    """Let the student mark a deadline or a milestone as completed."""
+    if len(deadlines) == 0:
+        print("No deadlines yet.")
+        return
+    rows = build_rows(deadlines, milestones)
+    show_rows(rows, today)
+    kind, item = ask_for_row(rows)
+    print(mark_as_completed(item))
+    if kind == "deadline":
+        save_deadlines(deadlines_file, deadlines)
+    else:
+        save_milestones(milestones_file, milestones)
+        print(progress_line(milestones, item["deadline_id"]))
 
 
 def main():
@@ -29,7 +48,8 @@ def main():
             milestones = split_into_milestones(
                 date.today(), deadlines, milestones, MILESTONES_FILE)
         elif choice == "4":
-            print("Mark as completed - coming soon")
+            complete_item(date.today(), deadlines, milestones,
+                          DEADLINES_FILE, MILESTONES_FILE)
         elif choice == "5":
             show_upcoming(date.today(), deadlines, milestones)
         elif choice == "0":
@@ -41,4 +61,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    

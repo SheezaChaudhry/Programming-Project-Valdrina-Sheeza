@@ -210,4 +210,3 @@ def build_rows(deadlines, milestones):
         for milestone in sorted(own_milestones, key=milestone_step):
             rows.append(("milestone", milestone))
     return rows
-    
