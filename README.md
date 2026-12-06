@@ -330,13 +330,6 @@ These libraries are part of the Python standard library, so no external installa
 
 Sheeza Chaudhry and Valdrina Ramadani Rahimi used Claude (Anthropic) as a tutor. Claude explained Python concepts, created practice exercises with gaps and hints, helped to find and fix errors and explained Git and GitHub steps.
 
-## 🤝 Contributing
-
-- Use this repository as a starting point by importing it into your own GitHub account.  
-- Work only within your own copy — do not push to the original template.  
-- Commit regularly to track your progress.
-
 ## 📝 License
 
-This project is provided for **educational use only** as part of the Programming Foundations module.  
-[MIT License](LICENSE)
+This project is provided for **educational use only** as part of the Programming Foundations module.
