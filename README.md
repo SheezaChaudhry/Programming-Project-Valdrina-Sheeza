@@ -327,7 +327,7 @@ python3 test_deadlines.py
 ### Libraries Used
 
 - `csv`: Used to read and write the data files in CSV format with a header row (`DictReader` and `DictWriter`).
-- `datetime`: Used for calculations with dates, such as the days left until a deadline, the due dates of milestones and the 7-day period (`date` and `timedelta`).
+- `datetime`: Used for calculations with dates, such as the days left until a deadline, the due dates of milestones and the 7-day period (`date`, `datetime` and `timedelta`). `datetime.strptime` reads dates typed as `DD.MM.YYYY`.
 
 These libraries are part of the Python standard library, so no external installation is required.
 
@@ -335,7 +335,7 @@ These libraries are part of the Python standard library, so no external installa
 
 | Name | Contribution |
 |------|--------------|
-| Valdrina Ramadani Rahimi | Main menu, add a deadline (US-01), view deadlines sorted by date (US-02), save and load deadlines (US-03) |
+| Valdrina Ramadani Rahimi | Main menu, add a deadline (US-01), view deadlines sorted by date (US-02), save and load deadlines (US-03), tests for US-01 to US-03 |
 | Sheeza Chaudhry | Split a project into milestones (US-04), mark a deadline or milestone as completed (US-05), overview of the next 7 days (US-06), shared function `build_rows`, tests for US-04 to US-06 |
 
 ## 🤖 Use of AI Tools
