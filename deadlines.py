@@ -52,7 +52,7 @@ def load_deadlines(filename):
 
 
 def parse_due_date(text):
-    """Return the date for text like 06.12.2026, or None if it is invalid."""
+    """Return the date for text like 06.12.2026, or None if invalid."""
     try:
         return datetime.strptime(text.strip(), "%d.%m.%Y").date()
     except ValueError:
@@ -60,7 +60,7 @@ def parse_due_date(text):
 
 
 def next_id(deadlines):
-    """Return the next free id: the highest id + 1, or 1 if there are none."""
+    """Return the next free id: highest id + 1, or 1 if none exist."""
     highest = 0
     for deadline in deadlines:
         if int(deadline["id"]) > highest:
@@ -71,11 +71,11 @@ def next_id(deadlines):
 def create_deadline(deadlines, subject, title, due_date):
     """Return a new open deadline as a dict."""
     return {
-         "id": str(next_id(deadlines)),
-         "subject": subject,
-         "title": title,
-         "due_date": due_date.isoformat(),
-         "status": "open",
+        "id": str(next_id(deadlines)),
+        "subject": subject,
+        "title": title,
+        "due_date": due_date.isoformat(),
+        "status": "open",
     }
 
 
@@ -89,7 +89,7 @@ def ask_for_text(prompt, field_name):
 
 
 def ask_for_due_date():
-    """Ask until the user types a valid date in the format DD.MM.YYYY."""
+    """Ask until the user types a valid date (DD.MM.YYYY)."""
     while True:
         due_date = parse_due_date(input("Due date (DD.MM.YYYY): "))
         if due_date is not None:
@@ -161,7 +161,7 @@ def rows_to_lines(rows, today):
 
 
 def show_rows(rows, today):
-    """Print all deadlines and milestones, or a message if there are none."""
+    """Print all deadlines and milestones, or a note if none exist."""
     if len(rows) == 0:
         print("No deadlines yet.")
         return
