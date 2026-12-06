@@ -192,7 +192,7 @@ The application validates all user input, so that a typing mistake does not cras
 - **Number of milestones (US-04):** The input must be a whole number greater than zero. Spaces around the number are ignored. `0`, `-2`, `1.5` and text are rejected (`parse_milestone_count` in `milestones.py`):
   ```python
   def parse_milestone_count(text):
-      """Return the number as int, or None if it is not a whole number > 0."""
+      """Return the number as int, or None if not a whole number > 0."""
       text = text.strip()
       if not text.isdecimal():
           return None
@@ -217,7 +217,7 @@ The application validates all user input, so that a typing mistake does not cras
 - **Rules for splitting a deadline (US-04):** A deadline that is today or in the past, or that already has milestones, cannot be split. The number of milestones must not be larger than the days left (`check_deadline_for_split` and `check_milestone_count` in `milestones.py`):
   ```python
   def check_milestone_count(today, deadline_date, count):
-      """Return an error message if there are too many milestones, else None."""
+      """Return an error if there are too many milestones, else None."""
       days_left = (deadline_date - today).days
       if count > days_left:
           return ("Too many milestones. "
