@@ -19,6 +19,7 @@ def make_milestone(deadline_id, step, due_date, status):
 
 
 def test_is_in_next_7_days():
+    """Check the 7-day period: today and the next 6 days."""
     assert is_in_next_7_days(TODAY, date(2026, 12, 2)) is False
     assert is_in_next_7_days(TODAY, date(2026, 12, 3)) is True
     assert is_in_next_7_days(TODAY, date(2026, 12, 9)) is True
@@ -27,6 +28,7 @@ def test_is_in_next_7_days():
 
 
 def test_is_upcoming():
+    """Check that only open, upcoming items are included."""
     open_deadline = make_deadline("1", "2026-12-05", "open")
     done_deadline = make_deadline("1", "2026-12-05", "completed")
     overdue_deadline = make_deadline("1", "2026-12-01", "open")
@@ -38,6 +40,7 @@ def test_is_upcoming():
 
 
 def test_upcoming_sort_key():
+    """Check the order: date, deadline first, then id and step."""
     deadline = ("deadline", make_deadline("3", "2026-12-05", "open"))
     milestone = ("milestone", make_milestone("1", "1", "2026-12-05", "open"))
     earlier = ("milestone", make_milestone("9", "1", "2026-12-04", "open"))
@@ -47,6 +50,7 @@ def test_upcoming_sort_key():
 
 
 def test_collect_upcoming():
+    """Check that only open items of the next 7 days are collected."""
     deadlines = [
         make_deadline("2", "2026-12-20", "open"),
         make_deadline("3", "2026-12-05", "open"),
@@ -66,6 +70,7 @@ def test_collect_upcoming():
 
 
 def test_find_deadline():
+    """Check that a deadline is found by id, or None if missing."""
     deadlines = [make_deadline("1", "2026-12-05", "open"),
                  make_deadline("2", "2026-12-06", "open")]
     assert find_deadline(deadlines, "2") == deadlines[1]
@@ -73,6 +78,7 @@ def test_find_deadline():
 
 
 def test_format_upcoming_row():
+    """Check the text of a row in the 7-day overview."""
     deadline = make_deadline("1", "2026-12-05", "open")
     milestone = make_milestone("1", "2", "2026-12-04", "open")
     assert (format_upcoming_row("deadline", deadline, deadline)
