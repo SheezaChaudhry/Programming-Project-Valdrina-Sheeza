@@ -235,8 +235,18 @@ The application validates all user input, so that a typing mistake does not cras
   ```
 
 - **New deadline (US-01):** Subject and title must not be empty, and the due date must be a real date in the format `DD.MM.YYYY`. Only the field with the wrong value is asked again.
-  <!-- TODO Valdrina: add a short code example of the US-01 validation here (function name and file) -->
-
+  If the date is not real or not in the format `DD.MM.YYYY`,
+  the function returns `None` and the app asks again 
+  (`parse_due_date` in `deadlines.py`):
+  ```python
+  def parse_due_date(text):
+      """Return the date for text like 06.12.2026, or None if invalid."""
+      try:
+          return datetime.strptime(text.strip(), "%d.%m.%Y").date()
+      except ValueError:
+          return None
+  ```
+  
 - **Main menu:** Any entry that is not in the menu gives `Invalid choice, please try again.` and the menu is shown again.
 
 ---
@@ -286,17 +296,18 @@ def save_milestones(filename, milestones):
 ```text
 Programming-Project-Valdrina-Sheeza/
 ├── main.py              # program start and main menu
+├── deadlines.py         # US-01 to US-03: add, show, save and load deadlines
 ├── milestones.py        # US-04 and shared helper functions
 ├── completion.py        # US-05: mark as completed and progress
 ├── overview.py          # US-06: overview of the next 7 days
 ├── test_milestones.py   # tests for milestones.py
 ├── test_completion.py   # tests for completion.py
 ├── test_overview.py     # tests for overview.py
+├── test_deadlines.py    # tests for deadlines.py 
 ├── deadlines.txt        # data file (created by the app)
 ├── milestones.txt       # data file (created by the app)
 └── README.md            # project description
 ```
-<!-- TODO Valdrina: add the file(s) with US-01 to US-03 to the structure above -->
 
 ### How to Run
 1. Open the project folder in a terminal.
@@ -310,6 +321,7 @@ To run the tests, run each test file. It prints `All tests passed.` if everythin
 python3 test_milestones.py
 python3 test_completion.py
 python3 test_overview.py
+python3 test_deadlines.py
 ```
 
 ### Libraries Used
@@ -328,7 +340,7 @@ These libraries are part of the Python standard library, so no external installa
 
 ## 🤖 Use of AI Tools
 
-Sheeza Chaudhry and Valdrina Ramadani Rahimi used Claude (Anthropic) as a tutor. Claude explained Python concepts, created practice exercises with gaps and hints, helped to find and fix errors and explained Git and GitHub steps.
+Sheeza Chaudhry and Valdrina Ramadani Rahimi used Claude (Anthropic) as a tutor. Claude explained Python concepts, created practice exercises with gaps and hints, helped to find and fix errors and explained Git and GitHub steps. They tested all of their code and can explain it line by line.
 
 ## 📝 License
 
