@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 
 def generate_milestone_dates(today, deadline_date, count):
-    """Return `count` due dates, evenly spaced from today to the deadline."""
+    """Return `count` due dates, evenly spaced up to the deadline."""
     days_left = (deadline_date - today).days
     due_dates = []
     for step in range(1, count + 1):
@@ -14,7 +14,7 @@ def generate_milestone_dates(today, deadline_date, count):
 
 
 def parse_milestone_count(text):
-    """Return the number as int, or None if it is not a whole number > 0."""
+    """Return the number as int, or None if not a whole number > 0."""
     text = text.strip()
     if not text.isdecimal():
         return None
@@ -25,7 +25,7 @@ def parse_milestone_count(text):
 
 
 def check_milestone_count(today, deadline_date, count):
-    """Return an error message if there are too many milestones, else None."""
+    """Return an error if there are too many milestones, else None."""
     days_left = (deadline_date - today).days
     if count > days_left:
         return ("Too many milestones. "
@@ -34,7 +34,7 @@ def check_milestone_count(today, deadline_date, count):
 
 
 def check_deadline_for_split(today, deadline, milestones):
-    """Return an error message if the deadline cannot be split, else None."""
+    """Return an error if the deadline cannot be split, else None."""
     due_date = date.fromisoformat(deadline["due_date"])
     if due_date <= today:
         return "The deadline must be in the future."
@@ -108,7 +108,7 @@ def load_milestones(filename):
 
 
 def deadline_sort_key(deadline):
-    """Return a (due_date, id) pair, so deadlines sort by date, then id."""
+    """Return a (due_date, id) pair: sort by date, then by id."""
     return (deadline["due_date"], int(deadline["id"]))
 
 
@@ -133,7 +133,7 @@ def show_deadline_list(deadlines):
 
 
 def parse_number_in_list(text, length):
-    """Return the number as int if it is between 1 and length, else None."""
+    """Return the number as int if it is 1 to length, else None."""
     number = parse_milestone_count(text)
     if number is None or number > length:
         return None
@@ -141,7 +141,7 @@ def parse_number_in_list(text, length):
 
 
 def ask_for_deadline(deadlines):
-    """Show the sorted deadlines and ask for a number until it is valid."""
+    """Show the sorted deadlines and ask for a valid number."""
     if len(deadlines) == 0:
         print("No deadlines yet.")
         return None
@@ -156,7 +156,7 @@ def ask_for_deadline(deadlines):
 
 
 def ask_for_milestone_count():
-    """Ask for the number of milestones until it is a whole number > 0."""
+    """Ask until the number of milestones is a whole number > 0."""
     while True:
         text = input("Number of milestones: ")
         count = parse_milestone_count(text)
