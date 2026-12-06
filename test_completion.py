@@ -15,6 +15,7 @@ def make_milestone(deadline_id, step, status):
 
 
 def test_mark_as_completed():
+    """Check that an item is marked as completed only once."""
     item = make_milestone("1", "1", "open")
     assert mark_as_completed(item) == "Marked as completed."
     assert item["status"] == "completed"
@@ -23,6 +24,7 @@ def test_mark_as_completed():
 
 
 def test_progress():
+    """Check the count and the text of the progress line."""
     milestones = [
         make_milestone("1", "1", "completed"),
         make_milestone("1", "2", "open"),
@@ -34,6 +36,7 @@ def test_progress():
 
 
 def test_build_rows():
+    """Check that milestones follow their deadline in step order."""
     deadlines = [make_deadline("2", "2026-12-06"),
                  make_deadline("1", "2026-11-20")]
     milestones = [make_milestone("1", "2", "open"),
